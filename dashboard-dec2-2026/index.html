@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RTX 5070 Ti vs RTX 3080: Call of Duty + 111 Games</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+:root{--font-anthropic-serif:Georgia,serif;--font-anthropic-sans:system-ui,sans-serif;--color-fg:#1f1e1c;--color-fg-muted:#6b6862;--color-panel:#fff;--color-border-line:#e3e0d9;--color-ok:#2f9e5b;--color-warn:#d99a1e;--color-bad:#d1453b;--cds-font-size-title:28px;--cds-font-size-heading:19px;--cds-font-size-body:15px;--cds-font-size-caption:12.5px;--cds-font-weight-medium:600;--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:22px;--cds-gap-xl:40px;--cds-pad-sm:6px;--cds-pad-md:10px;--cds-pad-lg:18px;--cds-radius:10px;--cds-text-secondary:#7a776f;--cds-chart-grid:#eeebe5;--cds-chart-reference:#9a968c;--cds-surface-popover:#fff;--cds-border:#ddd;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.12)}
+body{margin:0;background:#f7f5f0;color:var(--color-fg);font-family:var(--font-anthropic-sans)}
+#dash-root{max-width:1200px;margin:0 auto;padding:32px 20px}
+.dash-select{padding:6px 8px;border:1px solid var(--color-border-line);border-radius:8px;background:#fff;font:inherit}
+</style></head><body><div id="dash-root">
+<style>
+.page{display:flex;flex-direction:column;gap:var(--cds-gap-xl,40px)}
+.page-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.page-lede{font-size:var(--cds-font-size-body);margin:var(--cds-gap-sm) 0 0;max-width:80ch;line-height:1.5}
+.page-nav{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);margin-top:var(--cds-gap-md)}
+.page-nav a{font-size:var(--cds-font-size-caption);color:var(--color-fg);text-decoration:none;border:1px solid var(--color-border-line);border-radius:999px;padding:5px 12px;background:var(--color-panel)}
+.page-nav a:hover{border-color:var(--color-fg)}
+.pane-head{border-top:2px solid var(--color-fg);padding-top:var(--cds-gap-md)}
+.pane-kicker{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 var(--cds-gap-xs)}
+.pane-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.tg-wrap{display:flex;flex-direction:column;gap:var(--cds-gap-xs);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);flex:0 0 auto}
+.tg{display:inline-flex;border:1px solid var(--color-border-line);border-radius:999px;padding:3px;background:var(--color-panel);gap:2px;width:max-content;max-width:100%}
+.tg button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);white-space:nowrap;line-height:1.3}
+.tg button[aria-pressed="true"]{background:var(--color-fg);color:var(--color-panel);font-weight:var(--cds-font-weight-medium)}
+.tg button:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.tg button small{opacity:.75;font-size:inherit}
+.cod,.pc{display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.cod-lede,.pc-lede{font-size:var(--cds-font-size-body);margin:var(--cds-gap-sm) 0 0;max-width:80ch;line-height:1.5}
+.cod-kpis,.pc-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--cds-gap-md)}
+.cod-kpi,.cod-card,.pc-kpi,.pc-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.cod-kpi-num,.pc-kpi-num{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;line-height:1.2}
+.cod-kpi-label,.pc-kpi-label{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.4}
+.cod-filters,.pc-filters{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:flex-end}
+.cod-field,.pc-field{display:flex;flex-direction:column;gap:var(--cds-gap-xs);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);flex:1 1 190px;min-width:0}
+.cod-field select,.pc-field select{width:100%}
+.cod-h2,.pc-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.cod-h3,.pc-h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-lg) 0 var(--cds-gap-xs)}
+.cod-sub,.pc-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-sm);max-width:86ch;line-height:1.5}
+.cod-chart,.pc-chart{position:relative;min-height:140px}
+.cod-scroll,.pc-scroll{overflow-x:auto}
+.cod-chart svg,.pc-chart svg{display:block;overflow:visible}
+.cod-chart svg text,.pc-chart svg text{font-family:var(--font-anthropic-sans)}
+.cod-tick,.pc-tick{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.cod-lbl,.pc-lbl{fill:var(--color-fg);font-size:var(--cds-font-size-caption)}
+.cod-lbl.is-hl{font-weight:var(--cds-font-weight-medium)}
+.cod-val,.pc-val{fill:var(--color-fg);font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.cod-val .muted,.pc-val .muted{fill:var(--cds-text-secondary)}
+.cod-tip,.pc-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md);font-size:var(--cds-font-size-caption);width:max-content;max-width:min(360px,92%);z-index:5;line-height:1.45}
+.cod-tip .t,.pc-tip .t{font-weight:var(--cds-font-weight-medium)}
+.cod-tip .m,.pc-tip .m{color:var(--cds-text-secondary)}
+.cod-legend,.pc-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-sm)}
+.cod-sw,.pc-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1px solid var(--color-border-line)}
+.cod-sw-dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--color-fg);box-sizing:border-box;background:var(--color-panel)}
+.cod-sw-hl{background:var(--color-fg);opacity:.14}
+.sw-tick{width:3px;height:14px;border:0;border-radius:2px;background:var(--color-fg);vertical-align:-3px}
+.pc-sw-dot{border-radius:50%;border:1.5px solid var(--color-fg);background:var(--color-fg)}
+.pc-sw-hollow{border-radius:50%;border:1.5px solid var(--color-fg);background:var(--color-panel)}
+.pc-sw-line{width:14px;height:0;border:0;border-top:1.5px dashed var(--cds-chart-reference);border-radius:0;vertical-align:3px}
+.cod-tablewrap,.pc-tablewrap{overflow:auto;max-height:540px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.cod-table,.pc-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.cod-table th,.cod-table td,.pc-table th,.pc-table td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--color-border-line);white-space:nowrap;vertical-align:top}
+.cod-table th,.pc-table th{position:sticky;top:0;background:var(--color-panel);font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);z-index:1}
+.cod-table .num,.pc-table .num{text-align:right}
+.cod-table td.wrap,.pc-table td.wrap{white-space:normal;min-width:220px}
+.cod-table a,.pc-table a{color:inherit;text-decoration:underline;text-decoration-color:var(--color-border-line)}
+.cod-table tr.is-hl td{font-weight:var(--cds-font-weight-medium);background:color-mix(in oklab,var(--color-fg) 5%,var(--color-panel))}
+.cod-table th.is-sel,.pc-table th.is-sel{color:var(--color-fg)}
+.cod-table td.is-sel,.pc-table td.is-sel{font-weight:var(--cds-font-weight-medium);background:color-mix(in oklab,var(--color-fg) 5%,var(--color-panel))}
+.cod-table td.is-est,.pc-table td.is-est{font-style:italic}
+.cod-tag{color:var(--color-fg-muted);font-weight:400;font-style:normal}
+.cod-msg,.pc-msg{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);padding:var(--cds-pad-md) 0;margin:0}
+.cod-notes,.pc-notes{margin:0;padding-left:1.2em;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.55}
+.cod-notes li,.pc-notes li{margin-bottom:var(--cds-gap-xs)}
+.cod details,.pc details{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.5}
+.cod details summary,.pc details summary{cursor:pointer;color:var(--color-fg)}
+.pc-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-lg)}
+.pc-callout{border-left:3px solid var(--color-warn);padding:var(--cds-pad-sm) var(--cds-pad-md);background:color-mix(in oklab,var(--color-warn) 8%,var(--color-panel));border-radius:0 var(--cds-radius) var(--cds-radius) 0;font-size:var(--cds-font-size-caption);line-height:1.5;margin:var(--cds-gap-md) 0 0}
+.pc-callout ul{margin:var(--cds-gap-xs) 0 0;padding-left:1.2em}
+.pc-proj{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.55;margin:var(--cds-gap-sm) 0 0;max-width:86ch}
+.pc-proj b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+@media print{.cod-tablewrap,.pc-tablewrap{max-height:none;overflow:visible}.cod-scroll,.pc-scroll{overflow:visible}}
+</style>
+
+<div class="page">
+  <header id="top">
+    <h1 class="page-title">RTX 5070 Ti or keep the RTX 3080? Call of Duty and 110 more games on a Ryzen 7 7800X3D</h1>
+    <p class="page-lede">Two dashboards on one page, each with its own data and its own card switch: Call of Duty first, then the 111-game dashboard. Flip either switch between the new RTX 5070 Ti and the RTX 3080 (10 GB) that's in your PC now; every chart then shows that card, with the other card marked for comparison and the gain from swapping alongside.</p>
+    <nav class="page-nav" aria-label="Jump to a dashboard"><a href="#cod-pane">Call of Duty</a><a href="#games-pane">111 games + GTA 6</a></nav>
+  </header>
+
+  <!-- ===================== CALL OF DUTY PANE ===================== -->
+  <section class="cod" id="cod-pane" aria-labelledby="cod-title">
+    <div class="pane-head">
+      <p class="pane-kicker">Dashboard 1 of 2 · its own data</p>
+      <h2 class="pane-title" id="cod-title">Call of Duty, 2019–2026</h2>
+      <p class="cod-lede" data-draw="cod-lede" data-source="cod_swap">—</p>
+    </div>
+
+    <div class="cod-filters" id="cod-filters">
+      <div class="tg-wrap">Graphics card
+        <div class="tg" role="group" aria-label="Call of Duty: graphics card"><button type="button" data-card="5070ti" aria-pressed="true">RTX 5070 Ti <small>new</small></button><button type="button" data-card="3080" aria-pressed="false">RTX 3080 <small>current</small></button></div>
+      </div>
+      <label class="cod-field">Game<select class="dash-select" data-draw="cod-game-select" aria-label="Call of Duty game" data-source="cod_bench"></select></label>
+      <label class="cod-field">Resolution<select class="dash-select" data-param="cod_res" aria-label="Call of Duty resolution"><option value="2560x1440">2560 × 1440 (16:9)</option><option value="3440x1440">3440 × 1440 (21:9 ultrawide)</option></select></label>
+      <label class="cod-field">Settings<select class="dash-select" data-param="cod_cls" aria-label="Call of Duty settings"><option value="Native">Native rendering, no ray tracing</option><option value="Upscaled">DLSS / FSR upscaling, no ray tracing</option><option value="Ray tracing">Ray tracing on</option></select></label>
+    </div>
+
+    <section class="cod-kpis" id="cod-kpis" aria-label="Call of Duty key numbers">
+      <div class="cod-kpi" id="cod-kpi-gain"><div class="cod-kpi-num" data-draw="cod-kpi-gain">—</div><div class="cod-kpi-label">typical gain from swapping to the RTX 5070 Ti at <span data-draw="cod-sel-res">—</span> (<span data-draw="cod-kpi-gain-note">—</span>)</div></div>
+      <div class="cod-kpi" id="cod-kpi-results"><div class="cod-kpi-num" data-draw="cod-kpi-results" data-source="cod_kpis" data-field="results" data-row="0">—</div><div class="cod-kpi-label">benchmark results for 17 cards</div></div>
+      <div class="cod-kpi" id="cod-kpi-tests"><div class="cod-kpi-num" data-draw="cod-kpi-tests" data-source="cod_kpis" data-field="tests" data-row="0">—</div><div class="cod-kpi-label">published charts from <span data-draw="cod-kpi-outlets" data-source="cod_kpis" data-field="outlets" data-row="0">—</span> outlets</div></div>
+      <div class="cod-kpi" id="cod-kpi-games"><div class="cod-kpi-num" data-draw="cod-kpi-games" data-source="cod_kpis" data-field="games" data-row="0">—</div><div class="cod-kpi-label">CoD titles with data</div></div>
+    </section>
+
+    <section class="cod-card" id="cod-swap">
+      <h3 class="cod-h2">Upgrade check: every CoD title on the <span data-draw="cod-sel-card">—</span>, <span data-draw="cod-sel-res">—</span></h3>
+      <p class="cod-sub">Bars are the <span data-draw="cod-sel-card">—</span>'s median FPS across tests (<span data-draw="cod-sel-class">—</span>, release builds); the dark tick marks the <span data-draw="cod-other-card">—</span> in the same tests. The percentage is always the gain from swapping your RTX 3080 for the RTX 5070 Ti. Pale bars mean the selected card wasn't in any of those tests and is estimated. Click a title to pick it.</p>
+      <div class="cod-legend"><span><span class="cod-sw" data-swatch="sel"></span><span data-draw="cod-sel-card">—</span> (tested)</span><span><span class="cod-sw" data-swatch="sel-est"></span>Estimated</span><span><span class="cod-sw sw-tick"></span><span data-draw="cod-other-card">—</span></span></div>
+      <div class="cod-chart" id="cod-swap-chart" data-draw="cod-swap-chart" data-source="cod_swap cod_pairs"></div>
+    </section>
+
+    <section class="cod-card" id="cod-pairs">
+      <h3 class="cod-h2">Both cards, test by test: <span data-draw="cod-sel-game">—</span> at <span data-draw="cod-sel-res">—</span></h3>
+      <p class="cod-sub">Every CoD test that ran at least one of the two cards, betas included. When a card wasn't in a test, it's placed from the other NVIDIA cards that were (using each card's typical standing across the CoD tests); those cells are italic and marked est. GameGPU ran the 12 GB RTX 3080 in BO7 and MW4, scaled here to your 10 GB card.</p>
+      <div class="cod-tablewrap">
+        <table class="cod-table" data-source="cod_pairs" data-row-key="id">
+          <thead><tr><th data-field="cls">Settings</th><th data-field="preset">Preset</th><th data-field="source">Source</th><th data-field="date">Published</th><th data-field="ti_fps" class="num" data-col-card="5070ti">RTX 5070 Ti</th><th data-field="r3080_fps" class="num" data-col-card="3080">RTX 3080</th><th data-field="gain_pct" class="num">Swap gain</th><th data-field="r3080_note">How each value was found</th></tr></thead>
+          <tbody data-draw="cod-pairs-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cod-card" id="cod-ranking">
+      <h3 class="cod-h2">All 17 cards: <span data-draw="cod-sel-game">—</span> at <span data-draw="cod-sel-res">—</span></h3>
+      <p class="cod-sub"><span data-draw="cod-lede-has" data-source="cod_summary">—</span> Bars show the median average FPS across every release-build test of this game, resolution and settings; circles are the individual tests. Numbers read median average / median 1% low (or minimum). Only measured results here; the two cards you're comparing are shaded.</p>
+      <p class="cod-sub">Sources in this view: <span data-draw="cod-rank-note">—</span></p>
+      <div class="cod-legend"><span><span class="cod-sw" data-swatch="NVIDIA"></span>NVIDIA</span><span><span class="cod-sw" data-swatch="AMD"></span>AMD</span><span><span class="cod-sw cod-sw-dot"></span>One test</span><span><span class="cod-sw cod-sw-hl"></span><span data-draw="cod-sel-card">—</span> (lighter: <span data-draw="cod-other-card">—</span>)</span></div>
+      <div class="cod-chart" id="cod-rank-chart" data-draw="cod-rank-chart" data-source="cod_summary cod_bench"></div>
+    </section>
+
+    <section class="cod-card" id="cod-matrix">
+      <h3 class="cod-h2">Every CoD title at a glance, <span data-draw="cod-sel-res">—</span></h3>
+      <p class="cod-sub">Median average FPS per card and game (<span data-draw="cod-sel-class">—</span>, release builds). Shading compares cards within the same game: the darkest cell in a column is the fastest card tested in that game. Empty cells mean no outlet tested that card. Click a column heading to pick that game.</p>
+      <div class="cod-scroll"><div class="cod-chart" id="cod-heatmap" data-draw="cod-heatmap" data-source="cod_summary cod_gpu_index"></div></div>
+    </section>
+
+    <section class="cod-card" id="cod-index">
+      <h3 class="cod-h2">Overall Call of Duty index at <span data-draw="cod-sel-res">—</span> (RTX 4070 = 100)</h3>
+      <p class="cod-sub">Every test that also ran an RTX 4070 (release builds, no ray tracing) compares each card with the 4070 in the same scene and settings; the index is the median of those ratios. Tests from before the RTX 4070 existed (2020–2022) don't count here.</p>
+      <div class="cod-legend"><span><span class="cod-sw" data-swatch="NVIDIA"></span>NVIDIA</span><span><span class="cod-sw" data-swatch="AMD"></span>AMD</span><span><span class="cod-sw cod-sw-hl"></span>The two cards you're comparing</span></div>
+      <div class="cod-chart" id="cod-index-chart" data-draw="cod-index-chart" data-source="cod_gpu_index"></div>
+    </section>
+
+    <section class="cod-card" id="cod-results">
+      <h3 class="cod-h2">Every result for <span data-draw="cod-sel-game">—</span> at <span data-draw="cod-sel-res">—</span></h3>
+      <p class="cod-sub">All 17 cards and all settings, betas included, newest charts first within each setting; the selected card's rows are shaded. Source links open the original article.</p>
+      <div class="cod-tablewrap">
+        <table class="cod-table" data-source="cod_bench" data-row-key="id">
+          <thead><tr><th data-field="gpu">GPU</th><th data-field="avg_fps" class="num">Avg FPS</th><th data-field="low_fps" class="num">1% low / min</th><th data-field="class">Settings</th><th data-field="preset">Preset</th><th data-field="upscaling">Upscaling</th><th data-field="source">Source</th><th data-field="date">Published</th><th data-field="scene">Test</th></tr></thead>
+          <tbody data-draw="cod-results-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cod-card" id="cod-sources">
+      <h3 class="cod-h2">Where the Call of Duty numbers come from</h3>
+      <p class="cod-sub">Each outlet runs its own scene, preset and test PC, so absolute FPS differ between outlets; compare cards within one outlet, or use the medians.</p>
+      <div class="cod-tablewrap">
+        <table class="cod-table" data-source="cod_by_source" data-row-key="source">
+          <thead><tr><th data-field="source">Outlet</th><th data-field="results" class="num">Results</th><th data-field="tests" class="num">Charts</th><th data-field="games" class="num">Games</th><th data-field="first">Oldest</th><th data-field="last">Newest</th></tr></thead>
+          <tbody data-draw="cod-source-rows"></tbody>
+        </table>
+      </div>
+      <h4 class="cod-h3">Not included</h4>
+      <ul class="cod-notes">
+        <li>Infinite Warfare and Modern Warfare Remastered (2016), WWII (2017) and Black Ops 4 (2018): their launch-era GPU tests predate every card on this list, and no later retests with these cards were found.</li>
+        <li>Warzone (2020): no test of these cards at these resolutions was found.</li>
+        <li>PC Games Hardware tests most CoD releases at 2560 × 1440 and 3440 × 1440, but its CoD charts sit behind an advertising-consent wall and weren't collected. DSOGaming (blocked by a bot check), video-only results, user-submitted runs and FPS "estimators" were left out.</li>
+      </ul>
+      <details id="cod-notes">
+        <summary>How the CoD numbers were gathered, and how the missing card is estimated</summary>
+        <ul class="cod-notes">
+          <li>GameGPU values come from its chart data (min / average); ComputerBase from its chart text; TechSpot / Hardware Unboxed, TechPowerUp and Wccftech from their published charts; Notebookcheck from its tables. "RTX 3080" means the 10 GB card.</li>
+          <li>Only one CoD test (TechSpot, Black Ops 6) ran both the RTX 5070 Ti and the 10 GB RTX 3080. The 5070 Ti arrived in 2025, so the older titles never saw it, and the 2025–2026 tests mostly dropped the 3080. GameGPU's BO7 and MW4 tests ran the 12 GB RTX 3080; those results are divided by 1.058, GameGPU's typical 12 GB vs 10 GB gap at 1440p across 13 tests that ran both.</li>
+          <li>Every other missing value is estimated from the NVIDIA cards that were in the same test. A model fitted on all the CoD tests (log FPS = test + card) gives each card a typical standing; the missing card is placed from the tested cards' results in that same run. CoD tests since MW III put the RTX 3080 at about 0.70× the RTX 5070 Ti; ray-traced runs use the same standings because none of them included a 3080 (GameGPU's MW4 test, with the 12 GB 3080, shows the gap a little smaller with ray tracing on).</li>
+          <li>Settings groups: "Native" is full-resolution rendering without ray tracing; "Upscaled" means DLSS/FSR/XeSS was on; "Ray tracing" is any test with RT effects on. Betas are in the tables but left out of the medians, the upgrade check and the index.</li>
+          <li>Your EVGA RTX 3080 FTW3 Ultra runs a factory overclock, so expect it a few percent above these reference-card numbers.</li>
+        </ul>
+      </details>
+    </section>
+  </section>
+
+  <!-- ===================== 111-GAME PANE ===================== -->
+  <section class="pc" id="games-pane" aria-labelledby="games-title">
+    <div class="pane-head" id="overview">
+      <p class="pane-kicker">Dashboard 2 of 2 · its own data</p>
+      <h2 class="pane-title" id="games-title">111 games on the Ryzen 7 7800X3D, plus GTA 6</h2>
+      <p class="pc-lede" id="lede">On the <span data-draw="card-name">—</span> at <span data-draw="sel-res">—</span> with <span data-draw="sel-cls">—</span>, the typical result across <b data-draw="lede-games">—</b> <span data-draw="sel-grp">—</span> is <b data-draw="lede-median">—</b> fps: <b data-draw="lede-144">—</b> clear 144 fps, <b data-draw="lede-240">—</b> reach your monitor's 240 Hz, and <b data-draw="lede-under60">—</b> stay under 60. <span data-draw="lede-other">—</span></p>
+      <p class="pc-lede" id="lede-none" hidden><span data-draw="lede-none-text">—</span></p>
+      <span data-draw="lede-switch" hidden></span>
+      <p class="pc-lede pc-sub">Published benchmarks at 2560 × 1440 or 3440 × 1440 from TechSpot / Hardware Unboxed, GameGPU, TechPowerUp, PC Games Hardware and Wccftech (test rigs used a Ryzen 7 9800X3D, a little faster than your 7800X3D in CPU-limited scenes). Where an outlet didn't test 3440 × 1440, the value is estimated from its 1440p and 4K results. RTX 3080 numbers come from the same test where the outlet ran both cards; otherwise they're estimated from the 5070 Ti result and shown pale or italic. This pane's two CoD entries (MW4, BO7) come from these five outlets and aren't merged with the Call of Duty pane above. GTA 6 is a projection: it isn't on PC yet.</p>
+    </div>
+
+    <div class="pc-filters" id="filters">
+      <div class="tg-wrap">Graphics card
+        <div class="tg" role="group" aria-label="Games: graphics card"><button type="button" data-card="5070ti" aria-pressed="true">RTX 5070 Ti <small>new</small></button><button type="button" data-card="3080" aria-pressed="false">RTX 3080 <small>current</small></button></div>
+      </div>
+      <label class="pc-field">Resolution<select class="dash-select" data-param="res" aria-label="Resolution"><option value="3440x1440">3440 × 1440 (your ultrawide)</option><option value="2560x1440">2560 × 1440</option></select></label>
+      <label class="pc-field">Settings<select class="dash-select" data-param="cls" aria-label="Settings"><option value="Native max">Max settings, native resolution</option><option value="Native, lower preset">Lower preset (high / medium / competitive)</option><option value="Ray tracing (native)">Ray tracing, native</option><option value="Ray tracing + upscaling">Ray tracing + DLSS / FSR</option><option value="Path tracing">Path tracing</option><option value="Upscaled (no RT)">DLSS / FSR, no ray tracing</option><option value="Frame generation">Frame generation on (5070 Ti only)</option></select></label>
+      <label class="pc-field">Games<select class="dash-select" data-param="grp" aria-label="Games"><option value="all">All games</option><option value="mine">Your games</option><option value="popular">Most played / multiplayer</option><option value="new">2026 releases</option><option value="other">Other AAA</option></select></label>
+    </div>
+
+    <section class="pc-kpis" id="kpis" aria-label="Key numbers">
+      <div class="pc-kpi" id="kpi-uplift"><div class="pc-kpi-num" data-draw="kpi-uplift">—</div><div class="pc-kpi-label">typical gain from swapping your RTX 3080 for the RTX 5070 Ti at <span data-draw="sel-res">—</span> (median of <span data-draw="kpi-uplift-n">—</span> tests that ran both cards)</div></div>
+      <div class="pc-kpi" id="kpi-results"><div class="pc-kpi-num" data-draw="kpi-results" data-source="kpis" data-field="results" data-row="0">—</div><div class="pc-kpi-label">benchmark results, each with an RTX 5070 Ti and an RTX 3080 value</div></div>
+      <div class="pc-kpi" id="kpi-games"><div class="pc-kpi-num" data-draw="kpi-games" data-source="kpis" data-field="games" data-row="0">—</div><div class="pc-kpi-label">games, from <span data-draw="kpi-outlets" data-source="kpis" data-field="outlets" data-row="0">—</span> outlets</div></div>
+      <div class="pc-kpi" id="kpi-uw"><div class="pc-kpi-num" data-draw="kpi-uw">—</div><div class="pc-kpi-label">of the 2560 × 1440 frame rate is what you keep at 3440 × 1440 (measured median, <span data-draw="kpi-uw-n">—</span> games)</div></div>
+    </section>
+
+    <section class="pc-card" id="your-games">
+      <h3 class="pc-h2">Your games on the <span data-draw="card-name">—</span> at <span data-draw="sel-res">—</span></h3>
+      <p class="pc-sub">Median average FPS for each settings group (darker green = faster; amber under 60, red under 30). A blank cell means no outlet tested that combination. Hover a cell for both cards and each test.</p>
+      <div class="pc-legend"><span><span class="pc-sw" data-tier="0"></span>30–59</span><span><span class="pc-sw" data-tier="1"></span>60–89</span><span><span class="pc-sw" data-tier="2"></span>90–143</span><span><span class="pc-sw" data-tier="3"></span>144–239</span><span><span class="pc-sw" data-tier="4"></span>240+</span><span><span class="pc-sw" data-tier="-1"></span>under 30</span></div>
+      <div class="pc-scroll"><div class="pc-chart" id="mine-heat" data-draw="mine-heat" data-source="summary bench"></div></div>
+    </section>
+
+    <section class="pc-card" id="gta6">
+      <h3 class="pc-h2">GTA 6 on the <span data-draw="card-name">—</span>: a projection</h3>
+      <p class="pc-sub">GTA 6 launched on PS5 and Xbox Series on November 19, 2026; Rockstar hasn't announced a PC date (reports point to 2027). These ranges are my estimate, not a benchmark: the bar spans the low–high range, the tick is the most likely value and the open circle is the <span data-draw="other-card-name">—</span>'s most likely value.</p>
+      <div class="pc-legend"><span><span class="pc-sw" style="background:color-mix(in oklab, var(--color-fg) 22%, var(--color-panel))"></span>Projected range</span><span><span class="pc-sw pc-sw-hollow"></span><span data-draw="other-card-name">—</span></span><span><span class="pc-sw pc-sw-line"></span>60 / 144 / 240 fps</span></div>
+      <div class="pc-chart" id="gta-chart" data-draw="gta-chart" data-source="gta6"></div>
+      <p class="pc-proj" id="gta-basis">How I got there: Digital Foundry found every console version renders at 1440p and targets 30 fps, with the PS5 Pro holding 30 fps with ray-traced GI, reflections and shadows. The RTX 5070 Ti has roughly 2.4× a PS5-class GPU in PC Games Hardware's raster index (about 1.65× the PS5 Pro); the RTX 3080 sits at about 0.67× the 5070 Ti, and its 10 GB of video memory will likely force lower texture settings. The 7800X3D is far quicker than the consoles' Zen 2 CPU, but the dense city simulation that keeps consoles at 30 fps will still cap the top end. For scale, Rockstar's current games on the selected card: Red Dead Redemption 2 at Ultra runs <b data-draw="ref-rdr">—</b> fps here and GTA V Enhanced with max ray tracing <b data-draw="ref-gtav">—</b> fps (medians at the selected resolution).</p>
+    </section>
+
+    <section class="pc-card" id="ranking">
+      <h3 class="pc-h2">Every game ranked on the <span data-draw="card-name">—</span>: <span data-draw="sel-cls-short">—</span> at <span data-draw="sel-res">—</span></h3>
+      <p class="pc-sub">Bars show the selected card's median FPS across outlets; circles are its individual tests (filled = measured, hollow = estimated). The dark tick marks the <span data-draw="other-card-name">—</span>. The percentage is the gain from swapping your RTX 3080 for the 5070 Ti. Dashed lines mark 60, 144 and 240 fps. Click a game to list its results below.</p>
+      <div class="pc-legend"><span><span class="pc-sw" data-swatch="bar"></span>Median, measured</span><span><span class="pc-sw" data-swatch="bar-est"></span>Median from estimates only</span><span><span class="pc-sw sw-tick"></span><span data-draw="other-card-name">—</span></span><span><span class="pc-sw pc-sw-dot"></span>Measured test</span><span><span class="pc-sw pc-sw-hollow"></span>Estimated test</span><span><span class="pc-sw pc-sw-line"></span>60 / 144 / 240 fps</span></div>
+      <div class="pc-chart" id="rank-chart" data-draw="rank-chart" data-source="summary bench"></div>
+    </section>
+
+    <section class="pc-two">
+      <div class="pc-card" id="uplift">
+        <h3 class="pc-h2">What swapping your RTX 3080 for the 5070 Ti gains</h3>
+        <p class="pc-sub">Per game at <span data-draw="sel-res">—</span> with <span data-draw="sel-cls">—</span>: the median of 5070 Ti ÷ 3080 across that game's tests. Darkest bars come from tests that ran both cards; lighter ones use this game's ratio from another test; palest use the typical gap because no test of the game ran both.</p>
+        <div class="pc-legend"><span><span class="pc-sw" data-swatch="bar"></span>Both cards measured</span><span><span class="pc-sw" data-swatch="bar-mid"></span>From this game's ratio</span><span><span class="pc-sw" data-swatch="bar-est"></span>Typical gap</span></div>
+        <div class="pc-chart" id="uplift-chart" data-draw="uplift-chart" data-source="uplift"></div>
+        <div class="pc-callout" id="vram-callout"><b>Why ultrawide hurts your current card most:</b> in PC Games Hardware's measured 3440 × 1440 runs, the 10 GB RTX 3080 runs out of video memory in several heavy games while the 16 GB 5070 Ti doesn't:
+          <ul data-draw="vram-list" data-source="vram"></ul>
+        </div>
+      </div>
+      <div class="pc-card" id="uw-cost">
+        <h3 class="pc-h2">What 3440 × 1440 costs vs 2560 × 1440</h3>
+        <p class="pc-sub">Measured by PC Games Hardware in the same scene at both resolutions: the share of the 2560 × 1440 frame rate the 5070 Ti keeps on your ultrawide. Ultrawide has 34% more pixels, and it typically costs a bit under a fifth of the frame rate.</p>
+        <div class="pc-chart" id="uw-chart" data-draw="uw-chart" data-source="uw_cost"></div>
+      </div>
+    </section>
+
+    <section class="pc-card" id="results">
+      <h3 class="pc-h2">Every result for one game, both cards</h3>
+      <p class="pc-sub">All settings and both resolutions; the selected card's columns are shaded. Italic RTX 3080 values are estimates (the notes say how each was found). Source links open the original article.</p>
+      <div class="pc-filters"><label class="pc-field">Game<select class="dash-select" data-draw="game-select" aria-label="Game" data-source="bench"></select></label></div>
+      <div class="pc-tablewrap" style="margin-top:var(--cds-gap-md)">
+        <table class="pc-table" data-source="bench" data-row-key="id">
+          <thead><tr><th data-field="res">Resolution</th><th data-field="cls">Settings group</th><th data-field="preset">Preset</th><th data-field="upscaling">Upscaling</th><th data-field="avg_fps" class="num" data-col-card="5070ti">RTX 5070 Ti</th><th data-field="low_fps" class="num" data-col-card="5070ti">1% low / min</th><th data-field="r3080_fps" class="num" data-col-card="3080">RTX 3080</th><th data-field="r3080_low" class="num" data-col-card="3080">1% low / min</th><th class="num">Swap gain</th><th data-field="r3080_basis">3080 value from</th><th data-field="x9070_fps" class="num">RX 9070 XT</th><th data-field="source">Source</th><th data-field="date">Published</th><th data-field="note">Notes</th></tr></thead>
+          <tbody data-draw="results-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pc-card" id="sources">
+      <h3 class="pc-h2">Where the numbers come from</h3>
+      <p class="pc-sub">Each outlet uses its own scene, preset and test PC, so absolute FPS differ between outlets for the same game; the medians smooth that out.</p>
+      <div class="pc-tablewrap">
+        <table class="pc-table" data-source="by_source" data-row-key="source">
+          <thead><tr><th data-field="source">Outlet</th><th data-field="results" class="num">Results</th><th data-field="tests" class="num">Tests</th><th data-field="games" class="num">Games</th><th data-field="first">Oldest</th><th data-field="last">Newest</th></tr></thead>
+          <tbody data-draw="source-rows"></tbody>
+        </table>
+      </div>
+      <h4 class="pc-h3">Extra GameGPU tests used only for RTX 3080 estimates</h4>
+      <p class="pc-sub">For these games no test with the RTX 5070 Ti also ran the RTX 3080, so the 3080 value is the 5070 Ti result × the ratio below. Where GameGPU didn't run the 5070 Ti itself, the ratio goes through a card it did run (bridge factors from GameGPU's own tests: 5070 Ti ≈ 1.09× the 4070 Ti SUPER at 1440p and 1.11× at 4K, and about level with the 4080).</p>
+      <div class="pc-tablewrap">
+        <table class="pc-table" data-source="r3080_sources" data-row-key="id">
+          <thead><tr><th data-field="game">Game</th><th data-field="label">GameGPU test</th><th data-field="url">Source</th><th data-field="date">Published</th><th data-field="ref_card">Compared with</th><th data-field="r3080_1440" class="num">3080 vs that card, 1440p</th><th data-field="ratio_1440" class="num">3080 ÷ 5070 Ti, 1440p</th><th data-field="ratio_uw" class="num">at 3440 × 1440</th><th data-field="method">Method</th></tr></thead>
+          <tbody data-draw="r3080-src-rows"></tbody>
+        </table>
+      </div>
+      <h4 class="pc-h3">Gaps and things left out</h4>
+      <ul class="pc-notes">
+        <li>Atomic Heart: the only RTX 5070 Ti test found is Wccftech's (maxed settings), so it has a single data point; its RTX 3080 value comes from GameGPU's Atomic Heart ratio.</li>
+        <li>Fortnite, Apex Legends, Valorant, PUBG, Rainbow Six Siege, Overwatch 2, Rust, Warframe, World of Warships, Naraka, ARC Raiders, Red Dead Redemption 2 and a few others: no test found ran both cards (GameGPU's tests of them are too old to include current cards), so their RTX 3080 values use the typical gap. In CPU-limited esports settings the real gap is likely smaller.</li>
+        <li>Frame generation isn't compared: DLSS frame generation needs an RTX 40 or 50 card.</li>
+        <li>The Witcher 3 Remastered (patch 5.0): only GameGPU has tested it so far, and only with ray tracing and path tracing on. The next-gen 4.0x version is listed separately.</li>
+        <li>TechSpot's Forza Horizon 6 chart repeats its Forza Horizon 5 numbers, so the FH6 chart was left out (its FH5 chart is used). TechPowerUp's Witcher 3 result (a far lighter test than the others) and GameGPU's Doom path-tracing article (ambiguous duplicate entries) were also left out. Video-only results, user-submitted runs and FPS "calculators" weren't used.</li>
+      </ul>
+      <details id="notes">
+        <summary>How the numbers were gathered and estimated</summary>
+        <ul class="pc-notes">
+          <li>TechSpot / Hardware Unboxed numbers were read from the chart images of their May 2026 52-game RTX 5070 Ti vs RX 9070 XT test; TechPowerUp from the chart images of its MSI RTX 5070 Ti Ventus 3X OC review; GameGPU from its chart data (minimum / average); PC Games Hardware from its chart data (average / 1% low); Wccftech from its chart text.</li>
+          <li>Settings groups: "Native max" is the highest preset without optional ray tracing at native resolution (games whose ray tracing can't be turned off count here); "Lower preset" covers high, medium and competitive presets; ray tracing, path tracing, upscaling and frame generation are grouped as named.</li>
+          <li>3440 × 1440 estimates: each test's 3440 × 1440 value is its 1440p result × (4K result ÷ 1440p result)^0.37. That exponent was fitted on PC Games Hardware's 34 tests that measured all three resolutions, where it lands within 2.6% of the measured value on average (worst case 21%). Tests without a 4K result use the measured ratio for that game, or the overall median. The RTX 3080 gets the same treatment from its own 1440p and 4K results.</li>
+          <li>RTX 3080 values, in order of preference: (1) the 10 GB card in the same test (PC Games Hardware, TechPowerUp, some GameGPU); (2) GameGPU's 12 GB card in the same test, divided by 1.058 at 1440p and 1.082 at 4K (its typical lead over the 10 GB card across 13 GameGPU tests that ran both); (3) the 5070 Ti result × this game's 3080-to-5070 Ti ratio from another test with the same settings group, then any settings group, including the extra GameGPU tests above; (4) the 5070 Ti result × the median ratio for that settings group across all tests with both cards (0.68 for native max at both resolutions, about 0.65 with ray tracing).</li>
+          <li>A 12 GB result can hide the 10 GB card running out of video memory, so in the heaviest games at 3440 × 1440 your card may do worse than shown; PC Games Hardware's measured ultrawide runs (callout above) show how big that drop can be.</li>
+          <li>The 1% low column mixes metrics: GameGPU reports a minimum FPS, TechSpot and PC Games Hardware a 1% low. RTX 3080 lows appear only where they were measured.</li>
+          <li>Your MSI Shadow 3X OC and EVGA FTW3 Ultra both carry small factory overclocks, so expect each a few percent above the reference-clocked cards in these tests.</li>
+        </ul>
+      </details>
+    </section>
+  </section>
+</div>
+
+<script src="dash-shim.js"></script>
+<script src="cod.js"></script>
+<script src="calcs.js"></script>
+<script src="draw.js"></script>
+<script>dashStart();</script>
+
+</div></body></html>
